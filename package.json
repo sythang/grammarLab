@@ -1,14 +1,23 @@
 {
   "name": "grammarlab",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "AI-powered English grammar learning app with 12 tenses mastery",
   "private": true,
+  "author": "sythang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sythang/grammarLab.git"
+  },
+  "keywords": ["english", "grammar", "tenses", "learning", "ai", "education", "nextjs"],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
-    "seed:tenses": "ts-node scripts/seedTenses.ts"
+    "seed:tenses": "ts-node scripts/seedTenses.ts",
+    "postinstall": "npm run type-check"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

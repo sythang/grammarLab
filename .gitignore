@@ -21,6 +21,7 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+.env
 
 # Vercel
 .vercel
@@ -39,5 +40,7 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
-.env
-.env.local
+# Secrets and sensitive files
+*.key
+*.pem
+secrets.json
