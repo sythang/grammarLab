@@ -9,7 +9,15 @@
     "type": "git",
     "url": "https://github.com/sythang/grammarLab.git"
   },
-  "keywords": ["english", "grammar", "tenses", "learning", "ai", "education", "nextjs"],
+  "keywords": [
+    "english",
+    "grammar",
+    "tenses",
+    "learning",
+    "ai",
+    "education",
+    "nextjs"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,7 +28,6 @@
     "postinstall": "npm run type-check"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "@supabase/auth-helpers-nextjs": "^0.8.7",
     "@supabase/supabase-js": "^2.38.4",
     "@tanstack/react-query": "^5.85.5",
@@ -34,7 +41,7 @@
     "eslint-config-next": "14.0.4",
     "lucide-react": "^0.294.0",
     "next": "14.0.4",
-    "openai": "^4.20.1",
+    "openai": "^4.104.0",
     "postcss": "^8",
     "react": "^18",
     "react-dom": "^18",

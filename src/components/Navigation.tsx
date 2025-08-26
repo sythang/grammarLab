@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { BookOpen, Brain, BarChart3, MessageCircle, Home, Globe, User, LogOut, LogIn, Award } from 'lucide-react';
@@ -52,10 +53,14 @@ export function Navigation() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center">
-              <BookOpen className="h-8 w-8 text-primary-600" />
-              <span className="ml-2 text-xl font-bold text-gray-900">
-                GrammarLab
-              </span>
+              <Image 
+                src="/assets/grammarLab_icon_small.png" 
+                alt="GrammarLab" 
+                width={160} 
+                height={60}
+                className=""
+              />
+          
             </Link>
           </div>
 

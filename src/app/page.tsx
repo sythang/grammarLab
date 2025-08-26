@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { BookOpen, Brain, BarChart3, MessageCircle } from 'lucide-react';
 
 export default function HomePage() {
@@ -7,6 +8,15 @@ export default function HomePage() {
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
         <div className="text-center">
+          <div className="flex justify-center mb-8">
+            <Image 
+              src="/assets/grammarLab_icon.png" 
+              alt="GrammarLab Logo" 
+              width={400} 
+              height={155}
+              className="h-30 w-30"
+            />
+          </div>
           <h1 className="text-5xl font-bold text-gray-900 mb-6">
             Welcome to <span className="text-primary-600">GrammarLab</span>
           </h1>

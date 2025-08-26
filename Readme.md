@@ -32,10 +32,10 @@ A modern web application for learning and practicing the 12 English tenses with 
 
 ### Tech Stack
 - **Frontend:** Next.js 14 (App Router), React, TypeScript, Tailwind CSS
-- **Backend:** Next.js API Routes, Google Generative AI SDK
+- **Backend:** Next.js API Routes, OpenAI SDK
 - **Database:** Supabase (PostgreSQL) with Row Level Security
 - **Auth:** Supabase Auth with JWT
-- **AI:** Google Gemini 1.5 Flash for content generation and grading
+- **AI:** OpenAI GPT-4o for content generation and grading
 - **Validation:** Zod schemas for type-safe API contracts
 - **Icons:** Lucide React
 
@@ -173,17 +173,17 @@ All API contracts are defined with Zod schemas in the `/src/types` directory:
 - Node.js 18+ 
 - npm or yarn
 - Supabase account
-- Google AI API key (free from Google AI Studio)
+- OpenAI API key
 
 ### Environment Variables
 Create a `.env.local` file in the root directory (copy from `.env.local.example`):
 
 ```bash
-# Google AI (for Gemini - primary AI provider)
-GOOGLE_API_KEY=your_google_api_key_here
-
-# OpenAI API (optional, if you want to switch back)
+# OpenAI API (primary AI provider)
 OPENAI_API_KEY=your_openai_api_key_here
+
+# Google AI (optional, if you want to switch to Gemini)
+GOOGLE_API_KEY=your_google_api_key_here
 
 # Supabase
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
@@ -192,7 +192,7 @@ SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
 
 **Getting API Keys:**
-- **Google AI**: Get your free API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+- **OpenAI**: Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
 - **Supabase**: Create a project at [supabase.com](https://supabase.com) and copy keys from Project Settings > API
 
 ### Installation

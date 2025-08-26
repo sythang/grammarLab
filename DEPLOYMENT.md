@@ -4,7 +4,7 @@
 
 ### Prerequisites
 1. **Supabase Project**: Create at [supabase.com](https://supabase.com)
-2. **Google AI API Key**: Get from [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. **OpenAI API Key**: Get from [OpenAI Platform](https://platform.openai.com/api-keys)
 3. **Vercel Account**: Sign up at [vercel.com](https://vercel.com)
 
 ### Step 1: Set up Supabase Database
@@ -108,7 +108,7 @@ CREATE POLICY "Anyone can view tenses" ON tenses FOR SELECT TO public USING (tru
 
 3. **Set Environment Variables** in Vercel Dashboard:
    ```
-   GOOGLE_API_KEY=your_google_api_key_here
+   OPENAI_API_KEY=your_openai_api_key_here
    NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
    SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
@@ -166,5 +166,5 @@ CREATE POLICY "Anyone can view tenses" ON tenses FOR SELECT TO public USING (tru
 - **Backend**: API routes with Zod validation
 - **Database**: Supabase with Row Level Security
 - **Authentication**: Supabase Auth
-- **AI**: Google Gemini for quiz generation and grading
+- **AI**: OpenAI GPT-4o for quiz generation and grading
 - **Deployment**: Vercel-ready configuration
