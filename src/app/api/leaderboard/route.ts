@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { LeaderboardResponseSchema } from "@/types/leaderboard";
-import { createClient } from "@/lib/supabase-server";
+import { createServiceClient } from "@/lib/supabase-server";
 
 export const dynamic = 'force-dynamic';
 
@@ -20,15 +20,15 @@ export async function GET(request: NextRequest) {
     }
     
     // Validate inputs
-    if (limit < 1 || limit > 100) {
+    if (limit < 1 || limit > 500) {
       return NextResponse.json(
-        { error: "Limit must be between 1 and 100" },
+        { error: "Limit must be between 1 and 500" },
         { status: 400 }
       );
     }
     
     // Get service role client to bypass RLS for leaderboard
-    const supabase = createClient();
+    const supabase = createServiceClient();
     
     // Calculate time condition
     let timeFilter = '';
@@ -43,6 +43,7 @@ export async function GET(request: NextRequest) {
       const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
       timeFilter = ninetyDaysAgo.toISOString();
     }
+    console.log("Time filter:", timeFilter);
     
     // Build query to get leaderboard data with proper joins
     let query = supabase
@@ -68,9 +69,10 @@ export async function GET(request: NextRequest) {
       );
     }
 
+
     // Get unique user IDs from results
     const userIds = Array.from(new Set(resultsData?.map((result: any) => result.user_id) || []));
-    
+
     // Fetch profiles for these users
     const { data: profilesData, error: profilesError } = await supabase
       .from('profiles')
