@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { Navigation } from '@/components/Navigation';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { ReactQueryProvider } from '@/providers/ReactQueryProvider';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -43,6 +44,7 @@ export default function RootLayout({
             </div>
           </LocaleProvider>
         </ReactQueryProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
