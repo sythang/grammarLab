@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { Navigation } from '@/components/Navigation';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { ReactQueryProvider } from '@/providers/ReactQueryProvider';
+// Vercel Speed Insights for performance monitoring
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const inter = Inter({ subsets: ['latin'] });
