@@ -1,7 +1,7 @@
 'use client';
 
 import { createClient } from '@/lib/supabase-browser';
-import { redirect } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export default function SignUp() {
@@ -11,6 +11,7 @@ export default function SignUp() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const supabase = createClient();
+  const router = useRouter();
 
   async function handleSignUp(e: React.FormEvent) {
     e.preventDefault();
@@ -34,9 +35,8 @@ export default function SignUp() {
         return;
       }
 
-      // Instead of immediate redirect, show success message
-      // The redirect is happening in a client component before navigation
-      window.location.href = '/';
+      // Use router.push for client-side navigation
+      router.push('/');
     } catch (err) {
       setError('An unexpected error occurred');
       console.error(err);

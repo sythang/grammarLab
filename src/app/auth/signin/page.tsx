@@ -1,7 +1,7 @@
 'use client';
 
 import { createClient } from '@/lib/supabase-browser';
-import { redirect } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export default function SignIn() {
@@ -10,6 +10,7 @@ export default function SignIn() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const supabase = createClient();
+  const router = useRouter();
 
   async function handleSignIn(e: React.FormEvent) {
     e.preventDefault();
@@ -27,7 +28,7 @@ export default function SignIn() {
         return;
       }
 
-      redirect('/');
+      router.push('/');
     } catch (err) {
       setError('An unexpected error occurred');
       console.error(err);
